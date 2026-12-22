@@ -9,13 +9,13 @@ permissions: {contents: write}
 jobs:
   sveglia:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 175   # GitHub la fa partire anche con 70 minuti di ritardo: il sito la tiene accesa da due ore prima
     steps:
       - name: chiama finché c'è un video vicino all'orario
         env: {SITO_URL: "${{ secrets.SITO_URL }}", SVEGLIA_CHIAVE: "${{ secrets.SVEGLIA_CHIAVE }}"}
         run: |
           errori=0
-          for i in $(seq 1 120); do
+          for i in $(seq 1 320); do
             r=$(curl -sS -m 60 -X POST -H "Authorization: Bearer $SVEGLIA_CHIAVE" "$SITO_URL/api/pubblica" 2>/dev/null || true)
             case "$r" in
               *'"fine":true'*) echo "niente da fare"; exit 0;;
